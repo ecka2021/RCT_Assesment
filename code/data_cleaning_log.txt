@@ -1,0 +1,317 @@
+--------------------------------------------------------------------------------
+DATA CLEANING LOG
+--------------------------------------------------------------------------------
+
+[2025-12-06 00:30:44] Data cleaning process started. 
+[2025-12-06 00:30:44] 
+-------------------------------------------------------------------------------- 
+[2025-12-06 00:30:44] STEP 1: LOADING RAW DATA 
+[2025-12-06 00:30:44] -------------------------------------------------------------------------------- 
+[2025-12-06 00:30:44] Loaded schools.csv: 165 rows, 14 columns 
+[2025-12-06 00:30:44] Loaded school_visits_log.csv: 330 rows, 4 columns 
+[2025-12-06 00:30:44] Loaded student_baseline.csv: 9691 rows, 3 columns 
+[2025-12-06 00:30:44] Loaded student_follow_ups.csv: 19382 rows, 8 columns 
+[2025-12-06 00:30:44] Raw data loading completed successfully. 
+[2025-12-06 00:30:44] 
+-------------------------------------------------------------------------------- 
+[2025-12-06 00:30:44] STEP 2: INITIAL DATA INSPECTION 
+[2025-12-06 00:30:44] -------------------------------------------------------------------------------- 
+[2025-12-06 00:30:44] 
+--- SCHOOLS --- 
+[2025-12-06 00:30:44] Shape: (165, 14) 
+[2025-12-06 00:30:44] Columns: ['school_id', 'district', 'stratum', 'treatment', 'location', 'n_teachers', 'n_teachers_fem', 'female_head_teacher', 'n_students_fem', 'n_students_male', 'n_schools_2km', 'av_teacher_age', 'av_student_score', 'n_latrines'] 
+[2025-12-06 00:30:44] 
+Data types: 
+[2025-12-06 00:30:44]   school_id: int64 
+[2025-12-06 00:30:44]   district: int64 
+[2025-12-06 00:30:44]   stratum: int64 
+[2025-12-06 00:30:44]   treatment: int64 
+[2025-12-06 00:30:44]   location: int64 
+[2025-12-06 00:30:44]   n_teachers: int64 
+[2025-12-06 00:30:44]   n_teachers_fem: int64 
+[2025-12-06 00:30:44]   female_head_teacher: int64 
+[2025-12-06 00:30:44]   n_students_fem: int64 
+[2025-12-06 00:30:44]   n_students_male: int64 
+[2025-12-06 00:30:44]   n_schools_2km: int64 
+[2025-12-06 00:30:44]   av_teacher_age: float64 
+[2025-12-06 00:30:44]   av_student_score: int64 
+[2025-12-06 00:30:44]   n_latrines: int64 
+[2025-12-06 00:30:44] 
+Missing values: 
+[2025-12-06 00:30:44]   No missing values 
+[2025-12-06 00:30:44] 
+--- STUDENT BASELINE --- 
+[2025-12-06 00:30:44] Shape: (9691, 3) 
+[2025-12-06 00:30:44] Columns: ['student_id', 'sex', 'yob'] 
+[2025-12-06 00:30:44] 
+Data types: 
+[2025-12-06 00:30:44]   student_id: int64 
+[2025-12-06 00:30:44]   sex: int64 
+[2025-12-06 00:30:44]   yob: int64 
+[2025-12-06 00:30:44] 
+Missing values: 
+[2025-12-06 00:30:44]   No missing values 
+[2025-12-06 00:30:44] 
+--- STUDENT FOLLOW-UPS --- 
+[2025-12-06 00:30:44] Shape: (19382, 8) 
+[2025-12-06 00:30:44] Columns: ['school_id', 'student_id', 'year', 'died', 'married', 'children', 'pregnant', 'dropout'] 
+[2025-12-06 00:30:44] 
+Data types: 
+[2025-12-06 00:30:44]   school_id: int64 
+[2025-12-06 00:30:44]   student_id: int64 
+[2025-12-06 00:30:44]   year: int64 
+[2025-12-06 00:30:44]   died: float64 
+[2025-12-06 00:30:44]   married: float64 
+[2025-12-06 00:30:44]   children: float64 
+[2025-12-06 00:30:44]   pregnant: float64 
+[2025-12-06 00:30:44]   dropout: float64 
+[2025-12-06 00:30:44] 
+Missing values: 
+[2025-12-06 00:30:44]   died: 4 (0.0%) 
+[2025-12-06 00:30:44]   married: 4 (0.0%) 
+[2025-12-06 00:30:44]   children: 9608 (49.6%) 
+[2025-12-06 00:30:44]   pregnant: 9608 (49.6%) 
+[2025-12-06 00:30:44]   dropout: 72 (0.4%) 
+[2025-12-06 00:30:44] 
+--- SCHOOL VISITS LOG --- 
+[2025-12-06 00:30:44] Shape: (330, 4) 
+[2025-12-06 00:30:44] Columns: ['school_id', 'year', 'day', 'month'] 
+[2025-12-06 00:30:44] 
+Data types: 
+[2025-12-06 00:30:44]   school_id: int64 
+[2025-12-06 00:30:44]   year: int64 
+[2025-12-06 00:30:44]   day: int64 
+[2025-12-06 00:30:44]   month: int64 
+[2025-12-06 00:30:44] 
+Missing values: 
+[2025-12-06 00:30:44]   No missing values 
+[2025-12-06 00:30:44] 
+-------------------------------------------------------------------------------- 
+[2025-12-06 00:30:44] STEP 3: CLEANING SCHOOLS DATA 
+[2025-12-06 00:30:44] -------------------------------------------------------------------------------- 
+[2025-12-06 00:30:45] No duplicate school_id entries found. 
+[2025-12-06 00:30:45] 
+ Treatment variable distribution: 
+[2025-12-06 00:30:45]   Control (0): 82 schools 
+[2025-12-06 00:30:45]   Treatment (1): 83 schools 
+[2025-12-06 00:30:45] 
+ Location variable distribution: 
+[2025-12-06 00:30:45]   Urban (1): 21 schools 
+[2025-12-06 00:30:45]   Rural (2): 144 schools 
+[2025-12-06 00:30:45] 
+ Handling -99 missing codes in: ['av_teacher_age', 'av_student_score', 'n_latrines'] 
+[2025-12-06 00:30:45]   Found 2 entries in av_teacher_age coded as -99. Replacing with NaN. 
+[2025-12-06 00:30:45]   Found 4 entries in av_student_score coded as -99. Replacing with NaN. 
+[2025-12-06 00:30:45]   Found 4 entries in n_latrines coded as -99. Replacing with NaN. 
+[2025-12-06 00:30:45] 
+ Validating numeric columns for negative or impossible values: 
+[2025-12-06 00:30:45]   n_teachers: mean=14.36, min=7.00, max=28.00, missing=0 
+
+ 
+[2025-12-06 00:30:45]   n_teachers_fem: mean=7.18, min=1.00, max=24.00, missing=0 
+
+ 
+[2025-12-06 00:30:45]   n_students_fem: mean=243.25, min=58.00, max=539.00, missing=0 
+
+ 
+[2025-12-06 00:30:45]   n_students_male: mean=243.20, min=61.00, max=541.00, missing=0 
+
+ 
+[2025-12-06 00:30:45]   n_schools_2km: mean=1.98, min=0.00, max=7.00, missing=0 
+
+ 
+[2025-12-06 00:30:45]   av_teacher_age: mean=39.79, min=31.55, max=48.62, missing=2 
+
+ 
+[2025-12-06 00:30:45]   av_student_score: mean=252.23, min=181.00, max=340.00, missing=4 
+
+ 
+[2025-12-06 00:30:45]   n_latrines: mean=11.30, min=2.00, max=33.00, missing=4 
+
+ 
+[2025-12-06 00:30:45] Created n_students variable as sum of n_students_fem and n_students_male. 
+[2025-12-06 00:30:45] Created prop_students_fem variable as proportion of female students. 
+[2025-12-06 00:30:45]   Mean proportion female: 0.499 
+[2025-12-06 00:30:45] Created prop_teachers_fem variable as proportion of female teachers. 
+[2025-12-06 00:30:45]   Mean proportion female teachers: 0.478 
+[2025-12-06 00:30:45] 
+ Handling remaining missing values in columns: ['av_teacher_age', 'av_student_score', 'n_latrines'] 
+[2025-12-06 00:30:45]   av_teacher_age: Imputed 2 missing values with median (39.73) 
+[2025-12-06 00:30:45]   av_student_score: Imputed 4 missing values with median (250.00) 
+[2025-12-06 00:30:45]   n_latrines: Imputed 4 missing values with median (11.00) 
+[2025-12-06 00:30:45] Saved cleaned schools data: ../Cleaned_data/schools_cleaned.csv 
+[2025-12-06 00:30:45] Final shape: (165, 17) 
+[2025-12-06 00:30:45] 
+-------------------------------------------------------------------------------- 
+[2025-12-06 00:30:45] STEP 4: CLEANING STUDENT BASELINE DATA 
+[2025-12-06 00:30:45] -------------------------------------------------------------------------------- 
+[2025-12-06 00:30:45]  Student baseline columns: ['student_id', 'sex', 'yob'] 
+[2025-12-06 00:30:45] Found 1 duplicate student_id entries. Removing duplicates. 
+[2025-12-06 00:30:45] 
+ Converting 'sex' to binary 'female' variable 
+[2025-12-06 00:30:45]  Original sex distribution: {1: 4815, 2: 4875} 
+[2025-12-06 00:30:45]     (1=Male, 2=Female) 
+[2025-12-06 00:30:45]   Converted to 'female': Male (0): 4815, Female (1): 4875 
+[2025-12-06 00:30:45] 
+✓ Year of birth (yob) found - calculating age at baseline 
+[2025-12-06 00:30:45] 
+  Original YOB distribution: 
+[2025-12-06 00:30:45]     {1985: 102, 1986: 173, 1987: 533, 1988: 1233, 1989: 2077, 1990: 2541, 1991: 1815, 1992: 547, 9999: 669} 
+[2025-12-06 00:30:45]     Range: 1985 to 9999 
+[2025-12-06 00:30:45] 
+  Detecting and correcting impossible YOB values 
+[2025-12-06 00:30:45]     Found 669 impossible YOB values (outside 1900-2010) 
+[2025-12-06 00:30:45]     Impossible values: {9999: 669} 
+[2025-12-06 00:30:45] 
+    Valid YOB statistics (for imputation): 
+[2025-12-06 00:30:45]       Median: 1990 
+[2025-12-06 00:30:45]       Mode: 1990 (n=2541, 28.2%) 
+[2025-12-06 00:30:45]       Range: 1985 to 1992 
+[2025-12-06 00:30:45] 
+    Correction strategy: 
+[2025-12-06 00:30:45]       CONSERVATIVE APPROACH: Replace impossible values with MEDIAN 
+[2025-12-06 00:30:45]       Rationale: Since We don't know true values, use central tendency 
+[2025-12-06 00:30:45] 
+    Replaced 669 impossible values with median (1990) 
+[2025-12-06 00:30:45]       These 669 students will have age 20 at baseline 
+[2025-12-06 00:30:45] 
+  YOB distribution after fixing impossible values: 
+[2025-12-06 00:30:45]     {1985: 102, 1986: 173, 1987: 533, 1988: 1233, 1989: 2077, 1990: 3210, 1991: 1815, 1992: 547} 
+[2025-12-06 00:30:45]     Range: 1985 to 1992 
+[2025-12-06 00:30:45] 
+  Minimal correction (impossible values only) 
+[2025-12-06 00:30:45]     Mean age: 20.46 
+[2025-12-06 00:30:45]     Median age: 20.00 
+[2025-12-06 00:30:45]     Std: 1.40 
+[2025-12-06 00:30:45]     Range: 18 - 25 
+[2025-12-06 00:30:45] 
+  Age distribution: 
+[2025-12-06 00:30:45]     Age 18: 547 students (5.6%) 
+[2025-12-06 00:30:45]     Age 19: 1815 students (18.7%) 
+[2025-12-06 00:30:45]     Age 20: 3210 students (33.1%) 
+[2025-12-06 00:30:45]     Age 21: 2077 students (21.4%) 
+[2025-12-06 00:30:45]     Age 22: 1233 students (12.7%) 
+[2025-12-06 00:30:45]     Age 23: 533 students (5.5%) 
+[2025-12-06 00:30:45]     Age 24: 173 students (1.8%) 
+[2025-12-06 00:30:45]     Age 25: 102 students (1.1%) 
+[2025-12-06 00:30:45] 
+ Saved cleaned baseline data: ../Cleaned_data/student_baseline_cleaned.csv 
+[2025-12-06 00:30:45]   Final shape: (9690, 6) 
+[2025-12-06 00:30:45]  Follow-up structure: 
+[2025-12-06 00:30:45]   Total observations: 19382 
+[2025-12-06 00:30:45]   Unique students: 9690 
+[2025-12-06 00:30:45]   Observations per student: {2: 9689, 4: 1} 
+[2025-12-06 00:30:45]   Years measured: [np.int64(3), np.int64(5)] 
+[2025-12-06 00:30:45] 
+ Handling -99 'Don't know' codes in outcomes: 
+[2025-12-06 00:30:45]   died: Found 2010 values = -99 (Don't know) 
+[2025-12-06 00:30:45]     → Converted to NaN (represents missing/don't know) 
+[2025-12-06 00:30:45]   married: Found 1595 values = -99 (Don't know) 
+[2025-12-06 00:30:45]     → Converted to NaN (represents missing/don't know) 
+[2025-12-06 00:30:45]   children: Found 706 values = -99 (Don't know) 
+[2025-12-06 00:30:45]     → Converted to NaN (represents missing/don't know) 
+[2025-12-06 00:30:45]   pregnant: Found 822 values = -99 (Don't know) 
+[2025-12-06 00:30:45]     → Converted to NaN (represents missing/don't know) 
+[2025-12-06 00:30:45] 
+ Outcome availability by year: 
+[2025-12-06 00:30:45] 
+  Year 3 (n=9691): 
+[2025-12-06 00:30:45]     died: 9130 valid (94.2%) 
+[2025-12-06 00:30:45]     married: 9305 valid (96.0%) 
+[2025-12-06 00:30:45]     children: 4700 valid (48.5%) 
+[2025-12-06 00:30:45]     pregnant: 4687 valid (48.4%) 
+[2025-12-06 00:30:45]     dropout: 9663 valid (99.7%) 
+[2025-12-06 00:30:45] 
+  Year 5 (n=9691): 
+[2025-12-06 00:30:45]     died: 8238 valid (85.0%) 
+[2025-12-06 00:30:45]     married: 8478 valid (87.5%) 
+[2025-12-06 00:30:45]     children: 4368 valid (45.1%) 
+[2025-12-06 00:30:45]     pregnant: 4265 valid (44.0%) 
+[2025-12-06 00:30:45]     dropout: 9647 valid (99.5%) 
+[2025-12-06 00:30:45] 
+ created 'enrolled' = 1 - dropout (primary outcome) 
+[2025-12-06 00:30:45] 
+ Outcome rates by year (among non-missing): 
+[2025-12-06 00:30:45] 
+  Year 3: 
+[2025-12-06 00:30:45]     enrolled: 0.829 (82.9%) - n=9663 
+[2025-12-06 00:30:45]     dropout: 0.171 (17.1%) - n=9663 
+[2025-12-06 00:30:45]     married: 0.068 (6.8%) - n=9305 
+[2025-12-06 00:30:45]     children: 0.103 (10.3%) - n=4700 
+[2025-12-06 00:30:45]     pregnant: 0.146 (14.6%) - n=4687 
+[2025-12-06 00:30:45]     died: 0.003 (0.3%) - n=9130 
+[2025-12-06 00:30:45] 
+  Year 5: 
+[2025-12-06 00:30:45]     enrolled: 0.726 (72.6%) - n=9647 
+[2025-12-06 00:30:45]     dropout: 0.274 (27.4%) - n=9647 
+[2025-12-06 00:30:45]     married: 0.155 (15.5%) - n=8478 
+[2025-12-06 00:30:45]     children: 0.246 (24.6%) - n=4368 
+[2025-12-06 00:30:45]     pregnant: 0.304 (30.4%) - n=4265 
+[2025-12-06 00:30:45]     died: 0.005 (0.5%) - n=8238 
+[2025-12-06 00:30:45] 
+ Saved: ../Cleaned_data/student_followups_cleaned.csv 
+[2025-12-06 00:30:45] 
+================================================================================ 
+[2025-12-06 00:30:45] STEP 5: MERGING DATASETS 
+[2025-12-06 00:30:45] ================================================================================ 
+[2025-12-06 00:30:45] 
+⚠ school_id NOT in baseline - getting it from follow-ups 
+[2025-12-06 00:30:45]   Extracted school_id for 9690 students from follow-ups 
+[2025-12-06 00:30:45] 
+Merging baseline with school_id mapping... 
+[2025-12-06 00:30:45] ✓ Added school_id: 9690 rows 
+[2025-12-06 00:30:45] 
+Merging with schools... 
+[2025-12-06 00:30:45] ✓ Merged: 9690 rows 
+[2025-12-06 00:30:45] 
+Merging with follow-ups... 
+[2025-12-06 00:30:45] 
+✓ Final merged data: 19382 rows 
+[2025-12-06 00:30:45]   Unique students: 9690 
+[2025-12-06 00:30:45]   Unique schools: 165 
+[2025-12-06 00:30:45]   Students with follow-up data: 9690/9690 
+[2025-12-06 00:30:45]   Attrition rate: 0.0% 
+[2025-12-06 00:30:45] 
+-------------------------------------------------------------------------------- 
+[2025-12-06 00:30:45] STEP 6: CREATING ANALYSIS VARIABLES 
+[2025-12-06 00:30:45] -------------------------------------------------------------------------------- 
+[2025-12-06 00:30:45]   Created 'evaded' = dropout 
+[2025-12-06 00:30:45]   Created year indicators: year_3, year_5 
+[2025-12-06 00:30:45]  Created treatment × year interactions 
+[2025-12-06 00:30:45]   Created 'rural' indicator (1=rural, 0=urban) 
+[2025-12-06 00:30:45] 
+ Sample composition: 
+[2025-12-06 00:30:45]   Control: 82 schools, 4926 students 
+[2025-12-06 00:30:45]   Treatment: 83 schools, 4764 students 
+[2025-12-06 00:30:45] 
+-------------------------------------------------------------------------------- 
+[2025-12-06 00:30:45] STEP 7: SAVING ANALYSIS-READY DATA 
+[2025-12-06 00:30:45] -------------------------------------------------------------------------------- 
+[2025-12-06 00:30:47]   Saved: ../Cleaned_data/analysis_ready.csv 
+[2025-12-06 00:30:47]   Shape: (19382, 36) 
+[2025-12-06 00:30:47]   Variables: 36 
+[2025-12-06 00:30:47] 
+-------------------------------------------------------------------------------- 
+[2025-12-06 00:30:47] STEP 8: GENERATING SUMMARY 
+[2025-12-06 00:30:47] -------------------------------------------------------------------------------- 
+[2025-12-06 00:30:47]   Saved: ../Cleaned_data/data_summary.txt 
+[2025-12-06 00:30:47] 
+-------------------------------------------------------------------------------- 
+[2025-12-06 00:30:47] DATA CLEANING COMPLETE! 
+[2025-12-06 00:30:47] -------------------------------------------------------------------------------- 
+[2025-12-06 00:30:47] 
+ Output files in: ../Cleaned_data/ 
+[2025-12-06 00:30:47]   • analysis_ready.csv - Main file for analysis 
+[2025-12-06 00:30:47]   • schools_cleaned.csv 
+[2025-12-06 00:30:47]   • student_baseline_cleaned.csv 
+[2025-12-06 00:30:47]   • student_followups_cleaned.csv 
+[2025-12-06 00:30:47]   • data_cleaning_log.txt 
+[2025-12-06 00:30:47]   • data_summary.txt 
+[2025-12-06 00:30:47] 
+ Dataset summary: 
+[2025-12-06 00:30:47]   • 9690 students across 165 schools 
+[2025-12-06 00:30:47]   • 19382 total observations (long format) 
+[2025-12-06 00:30:47]   • Age range: 18-25 years (mean: 20.5) 
+[2025-12-06 00:30:47]   • Treatment: 83 schools, Control: 82 schools 
+[2025-12-06 00:30:47] 
+ Next step: Run 02_balance_checks.py 
